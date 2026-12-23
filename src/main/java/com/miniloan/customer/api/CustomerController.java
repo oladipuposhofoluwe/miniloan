@@ -1,5 +1,7 @@
-package com.miniloan.customer;
+package com.miniloan.customer.api;
 
+import com.miniloan.customer.application.CustomerService;
+import com.miniloan.customer.domain.Customer;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,6 +22,7 @@ public class CustomerController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public CustomerResponse create(@Valid @RequestBody CreateCustomerRequest request) {
-        return customerService.create(request);
+        Customer customer = customerService.create(request.fullName(), request.email(), request.phoneNumber());
+        return CustomerResponse.from(customer);
     }
 }

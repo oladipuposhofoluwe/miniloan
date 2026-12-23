@@ -1,4 +1,4 @@
-package com.miniloan.customer;
+package com.miniloan.customer.api;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

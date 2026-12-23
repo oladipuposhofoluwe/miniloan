@@ -1,14 +1,10 @@
-package com.miniloan.loanapplication;
+package com.miniloan.loan.domain;
 
-import com.miniloan.customer.Customer;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
@@ -23,9 +19,8 @@ public class LoanApplication {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "customer_id", nullable = false)
-    private Customer customer;
+    @Column(name = "customer_id", nullable = false)
+    private Long customerId;
 
     @Column(name = "requested_amount", nullable = false, precision = 19, scale = 2)
     private BigDecimal requestedAmount;
@@ -44,8 +39,8 @@ public class LoanApplication {
 
     protected LoanApplication() {}
 
-    public LoanApplication(Customer customer, BigDecimal requestedAmount, String currency, int termMonths) {
-        this.customer = customer;
+    public LoanApplication(Long customerId, BigDecimal requestedAmount, String currency, int termMonths) {
+        this.customerId = customerId;
         this.requestedAmount = requestedAmount;
         this.currency = currency;
         this.termMonths = termMonths;
@@ -54,7 +49,7 @@ public class LoanApplication {
     }
 
     public Long getId() { return id; }
-    public Customer getCustomer() { return customer; }
+    public Long getCustomerId() { return customerId; }
     public BigDecimal getRequestedAmount() { return requestedAmount; }
     public String getCurrency() { return currency; }
     public int getTermMonths() { return termMonths; }

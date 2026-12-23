@@ -1,4 +1,6 @@
-package com.miniloan.customer;
+package com.miniloan.customer.api;
+
+import com.miniloan.customer.domain.Customer;
 
 import java.time.Instant;
 

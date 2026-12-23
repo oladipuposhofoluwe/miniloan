@@ -1,4 +1,4 @@
-package com.miniloan.customer;
+package com.miniloan.customer.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

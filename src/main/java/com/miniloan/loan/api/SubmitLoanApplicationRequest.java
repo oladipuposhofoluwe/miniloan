@@ -1,4 +1,4 @@
-package com.miniloan.loanapplication;
+package com.miniloan.loan.api;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;

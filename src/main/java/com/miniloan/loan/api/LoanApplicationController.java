@@ -1,5 +1,7 @@
-package com.miniloan.loanapplication;
+package com.miniloan.loan.api;
 
+import com.miniloan.loan.application.LoanApplicationService;
+import com.miniloan.loan.domain.LoanApplication;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import org.springframework.http.HttpStatus;
@@ -26,11 +28,13 @@ public class LoanApplicationController {
     @ResponseStatus(HttpStatus.CREATED)
     public LoanApplicationResponse submit(@PathVariable @Positive Long customerId,
                                           @Valid @RequestBody SubmitLoanApplicationRequest request) {
-        return loanApplicationService.submit(customerId, request);
+        LoanApplication application = loanApplicationService.submit(customerId, request.requestedAmount(),
+                request.currency(), request.termMonths());
+        return LoanApplicationResponse.from(application);
     }
 
     @GetMapping("/{applicationId}")
     public LoanApplicationResponse getById(@PathVariable @Positive Long applicationId) {
-        return loanApplicationService.getById(applicationId);
+        return LoanApplicationResponse.from(loanApplicationService.getById(applicationId));
     }
 }
