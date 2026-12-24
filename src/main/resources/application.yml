@@ -10,6 +10,11 @@ spring:
   flyway:
     enabled: true
 
+miniloan:
+  jwt:
+    issuer: miniloan-api
+    secret: ${MINILOAN_JWT_SECRET:}
+
 server:
   error:
     include-message: never

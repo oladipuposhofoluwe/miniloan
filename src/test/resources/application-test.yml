@@ -8,3 +8,11 @@ spring:
       ddl-auto: validate
   flyway:
     enabled: true
+miniloan:
+  jwt:
+    issuer: miniloan-api
+    secret: dGVzdC1taW5pbG9hbi1qd3Qtc2VjcmV0LWZvci10ZXN0cy0zMg==
+
+server:
+  error:
+    include-message: never

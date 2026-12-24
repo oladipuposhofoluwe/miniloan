@@ -2,9 +2,12 @@ package com.miniloan.loan.api;
 
 import com.miniloan.loan.application.LoanApplicationService;
 import com.miniloan.loan.domain.LoanApplication;
+import com.miniloan.security.application.AuthenticatedUserPrincipal;
+import com.miniloan.security.domain.UserAccount;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,17 +27,20 @@ public class LoanApplicationController {
         this.loanApplicationService = loanApplicationService;
     }
 
-    @PostMapping("/customers/{customerId}")
+    @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public LoanApplicationResponse submit(@PathVariable @Positive Long customerId,
-                                          @Valid @RequestBody SubmitLoanApplicationRequest request) {
-        LoanApplication application = loanApplicationService.submit(customerId, request.requestedAmount(),
-                request.currency(), request.termMonths());
+    public LoanApplicationResponse submit(@Valid @RequestBody SubmitLoanApplicationRequest request,
+                                          @AuthenticationPrincipal AuthenticatedUserPrincipal principal) {
+        LoanApplication application = loanApplicationService.submit(request.targetUserId(), request.amount(),
+                request.currency(), request.tenureMonths(), principal.userId(),
+                principal.role() == UserAccount.Role.ADMIN);
         return LoanApplicationResponse.from(application);
     }
 
     @GetMapping("/{applicationId}")
-    public LoanApplicationResponse getById(@PathVariable @Positive Long applicationId) {
-        return LoanApplicationResponse.from(loanApplicationService.getById(applicationId));
+    public LoanApplicationResponse getById(@PathVariable @Positive Long applicationId,
+                                           @AuthenticationPrincipal AuthenticatedUserPrincipal principal) {
+        return LoanApplicationResponse.from(loanApplicationService.getById(applicationId, principal.customerId(),
+                principal.role() == UserAccount.Role.ADMIN));
     }
 }

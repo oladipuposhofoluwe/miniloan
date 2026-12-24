@@ -6,6 +6,8 @@ import com.miniloan.customer.persistence.CustomerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Locale;
+
 @Service
 public class CustomerService implements CustomerLookup {
     private final CustomerRepository customerRepository;
@@ -22,7 +24,7 @@ public class CustomerService implements CustomerLookup {
 
     @Transactional
     public Customer create(String fullName, String emailAddress, String phoneNumber) {
-        String email = emailAddress.trim().toLowerCase();
+        String email = emailAddress.trim().toLowerCase(Locale.ROOT);
         if (customerRepository.existsByEmailIgnoreCase(email)) {
             throw new ConflictException("A customer with this email already exists");
         }

@@ -8,9 +8,11 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public record SubmitLoanApplicationRequest(
-        @NotNull @DecimalMin(value = "0.01") @Digits(integer = 17, fraction = 2) BigDecimal requestedAmount,
+        UUID targetUserId,
+        @NotNull @DecimalMin(value = "0.01") @Digits(integer = 17, fraction = 2) BigDecimal amount,
         @NotBlank @Pattern(regexp = "[A-Za-z]{3}") String currency,
-        @Positive int termMonths
+        @Positive int tenureMonths
 ) {}

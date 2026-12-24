@@ -5,6 +5,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -16,9 +17,20 @@ import java.util.TreeMap;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ApiError> handleAuthenticationFailure(AuthenticationException exception,
+                                                                HttpServletRequest request) {
+        return error(HttpStatus.UNAUTHORIZED, "Invalid email or password", request, Map.of());
+    }
+
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ApiError> handleNotFound(ResourceNotFoundException exception, HttpServletRequest request) {
         return error(HttpStatus.NOT_FOUND, exception.getMessage(), request, Map.of());
+    }
+
+    @ExceptionHandler(ForbiddenException.class)
+    public ResponseEntity<ApiError> handleForbidden(ForbiddenException exception, HttpServletRequest request) {
+        return error(HttpStatus.FORBIDDEN, exception.getMessage(), request, Map.of());
     }
 
     @ExceptionHandler({ConflictException.class, DataIntegrityViolationException.class})
@@ -35,6 +47,13 @@ public class GlobalExceptionHandler {
         exception.getBindingResult().getFieldErrors().forEach(field ->
                 fields.putIfAbsent(field.getField(), field.getDefaultMessage()));
         return error(HttpStatus.BAD_REQUEST, "Request validation failed", request, fields);
+    }
+
+    @ExceptionHandler(InvalidRequestException.class)
+    public ResponseEntity<ApiError> handleInvalidRequest(InvalidRequestException exception,
+                                                         HttpServletRequest request) {
+        return error(HttpStatus.BAD_REQUEST, "Request validation failed", request,
+                Map.of(exception.getField(), exception.getMessage()));
     }
 
     @ExceptionHandler(HandlerMethodValidationException.class)
